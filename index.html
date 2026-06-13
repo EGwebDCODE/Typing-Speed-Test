@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<title>Typing Speed Test</title>
+</head>
+<body>
+<div class="container bg-success-subtle p-4 text-center">
+<h1 class="fw-bold">Typing Speed Test</h1>
+<h4 class="my-3" id="green">The quick brown fox jumps over the lazy dog</h4>
+<textarea id="textare" placeholder="Start typing here now" class="form-control mb-3"></textarea>
+<button class="btn btn-success p-3" onclick="startTest()">Start Test</button>
+<div id="result" class="mt-2 p-3"></div>
+</div>
+<script>
+let startTime = null;
+let inputText = document.getElementById("textare");
+
+inputText.addEventListener("input",()=>{
+if(!startTime){
+startTime = new Date();
+}
+})
+
+function startTest(){
+let quote = document.getElementById("green").innerText;
+let input = inputText.value.trim();
+
+if(!startTime){
+alert("Start Typing First");
+return;
+}
+
+let endTime = new Date();
+const timeTaken = (endTime - startTime) / 1000;
+ 
+let quoteWords = quote.split(" ");
+let inputWords = input.split(" ");
+let correctWords = 0;
+for(let i = 0; i < inputWords.length; i++){
+    if(inputWords[i] === quoteWords[i]){
+        correctWords ++;
+    }
+}
+
+let accuracy = (correctWords / quoteWords.length) * 100;
+let wordsTyped = inputWords.length;
+let wordsPerMinute = Math.round((wordsTyped / timeTaken) * 60);
+
+document.getElementById("result").innerHTML = `
+Accuracy: ${accuracy.toFixed(3)}%<br>
+Words Per Minute: ${wordsPerMinute}`;
+}
+</script>
+</body>
+</html>
